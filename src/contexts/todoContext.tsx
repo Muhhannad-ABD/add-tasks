@@ -1,4 +1,5 @@
-import { createContext } from "react";
+import { createContext, useContext } from "react";
+
 export type Todo = {
   id: string;
   title: string;
@@ -7,10 +8,26 @@ export type Todo = {
 };
 
 type TodosContextType = {
-  todos: Todo[];
-  setTodos: React.Dispatch<React.SetStateAction<Todo[]>>;
+  state: { todos: Todo[] };
+  dispatch: React.Dispatch<{
+    type:
+      | "ADD_TODO"
+      | "DELETE_TODO"
+      | "UPDATE_TODO"
+      | "Get_TODOS"
+      | "toggledCompleted";
+    payload: {
+      todo?: Todo | null;
+      id?: string;
+      newTitle?: string;
+    };
+  }>;
 };
 export const TodosContext = createContext<TodosContextType>({
-  todos: [],
-  setTodos: () => {},
+  state: { todos: [] },
+  dispatch: () => {},
 });
+// export const todosContext = createContext<Todos>([]);
+
+export const useTodos = () => useContext(TodosContext);
+export default useTodos;
