@@ -83,7 +83,10 @@ export default function Todo({
               >
                 {todo.title}
               </Typography>
-              <Typography variant="h6" sx={{ textAlign: "right" }}>
+              <Typography
+                variant="h6"
+                sx={{ paddingTop: 1, textAlign: "right", fontWeight: "300" }}
+              >
                 {todo.details}
               </Typography>
             </Grid>
